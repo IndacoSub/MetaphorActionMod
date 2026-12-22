@@ -1,0 +1,22 @@
+{
+  "Configurations": [
+    {
+      "FileName": "Config.json",
+      "DisplayName": "Squad Battle Ambushes",
+      "Properties": [
+        {
+          "Name": "AmbushMode",
+          "Type": "enum",
+          "DisplayName": "Field ambushes",
+          "Description": "Default uses the game rules. Never blocks eligible field ambushes. Always allows weak enemies that pass the other game checks to ambush.",
+          "DefaultValue": "Never",
+          "Values": [
+            "Default",
+            "Never",
+            "Always"
+          ]
+        }
+      ]
+    }
+  ]
+}

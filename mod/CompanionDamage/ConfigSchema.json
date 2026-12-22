@@ -1,0 +1,25 @@
+{
+  "Configurations": [
+    {
+      "FileName": "Config.json",
+      "DisplayName": "Companion Damage",
+      "Properties": [
+        {
+          "Name": "MaximumHp",
+          "Type": "int",
+          "DisplayName": "Maximum damage (HP)",
+          "Description": "Maximum damage per companion hit on the field. Choose 0 or 1 HP.",
+          "DefaultValue": 0,
+          "Slider": {
+            "Minimum": 0.0,
+            "Maximum": 1.0,
+            "SmallChange": 1.0,
+            "LargeChange": 1.0,
+            "TickFrequency": 1,
+            "ShowTextField": false
+          }
+        }
+      ]
+    }
+  ]
+}

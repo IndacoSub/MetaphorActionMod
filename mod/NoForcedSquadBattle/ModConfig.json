@@ -1,0 +1,12 @@
+{
+  "ModId": "indacosub.metaphor.fieldcombat.noforcedsquadbattle",
+  "ModName": "Metaphor Action Mod - Squad Battle Ambushes",
+  "ModAuthor": "IndacoSub",
+  "ModVersion": "0.1.18",
+  "ModDescription": "Optional Xbox PC add-on. Use the original ambush rules, suppress field ambushes, or allow eligible weak enemies to start a Squad Battle.",
+  "ModDll": "indacosub.metaphor.fieldcombat.noforcedsquadbattle.dll",
+  "IsLibrary": false,
+  "IsUniversalMod": false,
+  "ModDependencies": ["indacosub.metaphor.fieldcombat", "reloaded.sharedlib.hooks"],
+  "SupportedAppId": ["metaphor.exe"]
+}

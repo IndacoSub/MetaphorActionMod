@@ -1,0 +1,25 @@
+{
+  "Configurations": [
+    {
+      "FileName": "Config.json",
+      "DisplayName": "Menu Opacity",
+      "Properties": [
+        {
+          "Name": "OpacityPercent",
+          "Type": "int",
+          "DisplayName": "Menu opacity (%)",
+          "Description": "Percentage of the original opacity for supported Tab menu sprites, from 15 to 100.",
+          "DefaultValue": 30,
+          "Slider": {
+            "Minimum": 15.0,
+            "Maximum": 100.0,
+            "SmallChange": 1.0,
+            "LargeChange": 10.0,
+            "TickFrequency": 1,
+            "ShowTextField": true
+          }
+        }
+      ]
+    }
+  ]
+}

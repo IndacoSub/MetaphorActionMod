@@ -1,0 +1,12 @@
+{
+  "ModId": "indacosub.metaphor.fieldcombat.companiondamage",
+  "ModName": "Metaphor Action Mod - Companion Damage",
+  "ModAuthor": "IndacoSub",
+  "ModVersion": "0.1.18",
+  "ModDescription": "Optional add-on. Caps verified Xbox PC companion field hits at 0 or 1 HP and prevents their stun effects.",
+  "ModDll": "indacosub.metaphor.fieldcombat.companiondamage.dll",
+  "IsLibrary": false,
+  "IsUniversalMod": false,
+  "ModDependencies": ["indacosub.metaphor.fieldcombat", "reloaded.sharedlib.hooks"],
+  "SupportedAppId": ["metaphor.exe"]
+}

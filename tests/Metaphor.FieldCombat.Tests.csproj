@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../mod/Metaphor.FieldCombat.csproj" />
+    <ProjectReference Include="../mod/PersonalDamage/Metaphor.FieldCombat.PersonalDamage.csproj" Aliases="personal" />
+    <ProjectReference Include="../mod/CompanionDamage/Metaphor.FieldCombat.CompanionDamage.csproj" Aliases="companion" />
+    <ProjectReference Include="../mod/MenuOpacity/Metaphor.FieldCombat.MenuOpacity.csproj" Aliases="menuopacity" />
+    <ProjectReference Include="../mod/NoForcedSquadBattle/Metaphor.FieldCombat.NoForcedSquadBattle.csproj" Aliases="noforcedsquadbattle" />
+    <None Include="../mod/PersonalDamage/ModConfig.json" Link="PersonalDamage/ModConfig.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/CompanionDamage/ModConfig.json" Link="CompanionDamage/ModConfig.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/CompanionDamage/ConfigSchema.json" Link="CompanionDamage/ConfigSchema.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/MenuOpacity/ModConfig.json" Link="MenuOpacity/ModConfig.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/MenuOpacity/ConfigSchema.json" Link="MenuOpacity/ConfigSchema.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/NoForcedSquadBattle/ModConfig.json" Link="NoForcedSquadBattle/ModConfig.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../mod/NoForcedSquadBattle/ConfigSchema.json" Link="NoForcedSquadBattle/ConfigSchema.json" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="Reloaded.Hooks.Definitions" Version="1.11.0" />
+    <PackageReference Include="Reloaded.Mod.Interfaces" Version="2.4.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

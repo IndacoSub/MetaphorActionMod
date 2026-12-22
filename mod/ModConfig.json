@@ -1,0 +1,12 @@
+{
+  "ModId": "indacosub.metaphor.fieldcombat",
+  "ModName": "Metaphor Action Mod",
+  "ModAuthor": "IndacoSub",
+  "ModVersion": "0.1.18",
+  "ModDescription": "Prevents enemy stun depletion on verified Xbox PC field hits. Verifies the loaded game before activating.",
+  "ModDll": "indacosub.metaphor.fieldcombat.dll",
+  "IsLibrary": false,
+  "IsUniversalMod": false,
+  "ModDependencies": ["reloaded.sharedlib.hooks"],
+  "SupportedAppId": ["metaphor.exe"]
+}

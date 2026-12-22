@@ -1,0 +1,12 @@
+{
+  "ModId": "indacosub.metaphor.fieldcombat.personaldamage",
+  "ModName": "Metaphor Action Mod - Personal Damage",
+  "ModAuthor": "IndacoSub",
+  "ModVersion": "0.1.18",
+  "ModDescription": "Optional testing add-on. Caps the current player's eligible Xbox PC field hits at 1 HP.",
+  "ModDll": "indacosub.metaphor.fieldcombat.personaldamage.dll",
+  "IsLibrary": false,
+  "IsUniversalMod": false,
+  "ModDependencies": ["indacosub.metaphor.fieldcombat", "reloaded.sharedlib.hooks"],
+  "SupportedAppId": ["metaphor.exe"]
+}

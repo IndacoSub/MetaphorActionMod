@@ -1,0 +1,12 @@
+{
+  "ModId": "indacosub.metaphor.fieldcombat.menuopacity",
+  "ModName": "Metaphor Action Mod - Menu Opacity",
+  "ModAuthor": "IndacoSub",
+  "ModVersion": "0.1.18",
+  "ModDescription": "Scales the game's native opacity for recognized Tab menu sprites, including the dungeon backdrop.",
+  "ModDll": "indacosub.metaphor.fieldcombat.menuopacity.dll",
+  "IsLibrary": false,
+  "IsUniversalMod": false,
+  "ModDependencies": ["indacosub.metaphor.fieldcombat"],
+  "SupportedAppId": ["metaphor.exe"]
+}

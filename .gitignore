@@ -1,0 +1,23 @@
+# Local-only proprietary / third-party evidence; never upload by default
+/private/
+*.exe
+*.dll
+*.pdb
+*.dmp
+*.sav
+*.cpk
+*.rar
+*.trace
+# build and IDE output
+.vs/
+.vscode/
+[Bb]in/
+[Oo]bj/
+build/
+out/
+artifacts/
+logs/
+__pycache__/
+*.user
+*.suo
+*.bak

@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>indacosub.metaphor.fieldcombat</AssemblyName>
+    <RootNamespace>Metaphor.FieldCombat</RootNamespace>
+    <Version>0.1.18</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Api/**;PersonalDamage/**;CompanionDamage/**;MenuOpacity/**;NoForcedSquadBattle/**;DamageAddOn.cs" />
+    <ProjectReference Include="Api/Metaphor.FieldCombat.Api.csproj" />
+    <ProjectReference Include="PersonalDamage/Metaphor.FieldCombat.PersonalDamage.csproj"
+                      ReferenceOutputAssembly="false" OutputItemType="PersonalDamageDll" />
+    <ProjectReference Include="CompanionDamage/Metaphor.FieldCombat.CompanionDamage.csproj"
+                      ReferenceOutputAssembly="false" OutputItemType="CompanionDamageDll" />
+    <ProjectReference Include="MenuOpacity/Metaphor.FieldCombat.MenuOpacity.csproj"
+                      ReferenceOutputAssembly="false" OutputItemType="MenuOpacityDll" />
+    <ProjectReference Include="NoForcedSquadBattle/Metaphor.FieldCombat.NoForcedSquadBattle.csproj"
+                      ReferenceOutputAssembly="false" OutputItemType="NoForcedSquadBattleDll" />
+    <PackageReference Include="Reloaded.Mod.Interfaces" Version="2.4.0" ExcludeAssets="runtime" />
+    <PackageReference Include="Reloaded.SharedLib.Hooks" Version="1.9.0" ExcludeAssets="runtime" />
+    <InternalsVisibleTo Include="Metaphor.FieldCombat.Tests" />
+    <EmbeddedResource Include="GaugeHook.asm" LogicalName="Metaphor.FieldCombat.GaugeHook.asm" />
+    <EmbeddedResource Include="LeaderHit.asm" LogicalName="Metaphor.FieldCombat.LeaderHit.asm" />
+    <EmbeddedResource Include="MemberHit.asm" LogicalName="Metaphor.FieldCombat.MemberHit.asm" />
+    <EmbeddedResource Include="PersonalDamage/DamageHook.asm" LogicalName="Metaphor.FieldCombat.DamageHook.asm" />
+    <EmbeddedResource Include="CompanionDamage/CompanionHook.asm" LogicalName="Metaphor.FieldCombat.CompanionHook.asm" />
+    <EmbeddedResource Include="NoForcedSquadBattle/ForcedEncounterHook.asm" LogicalName="Metaphor.FieldCombat.ForcedEncounterHook.asm" />
+    <EmbeddedResource Include="NoForcedSquadBattle/EncounterPrecheck.asm" LogicalName="Metaphor.FieldCombat.EncounterPrecheck.asm" />
+    <EmbeddedResource Include="NoForcedSquadBattle/EncounterContext.asm" LogicalName="Metaphor.FieldCombat.EncounterContext.asm" />
+    <EmbeddedResource Include="MenuOpacity/UiPartOpacity.asm" LogicalName="Metaphor.FieldCombat.UiPartOpacity.asm" />
+    <None Update="ModConfig.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="Package" DependsOnTargets="Build">
+    <PropertyGroup>
+      <PackageRoot>$(IntermediateOutputPath)reloaded-package</PackageRoot>
+      <PackageFile>$(MSBuildProjectDirectory)/../artifacts/Metaphor-Action-Mod-$(Version).zip</PackageFile>
+    </PropertyGroup>
+    <RemoveDir Directories="$(PackageRoot)" />
+    <MakeDir Directories="$(MSBuildProjectDirectory)/../artifacts" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)IndacoSub.Metaphor.FieldCombat.Api.dll;$(MSBuildProjectDirectory)/ModConfig.json"
+          DestinationFolder="$(PackageRoot)/$(AssemblyName)" />
+    <Copy SourceFiles="@(PersonalDamageDll);$(MSBuildProjectDirectory)/PersonalDamage/ModConfig.json"
+          DestinationFolder="$(PackageRoot)/$(AssemblyName).personaldamage" />
+    <Copy SourceFiles="@(CompanionDamageDll);$(MSBuildProjectDirectory)/CompanionDamage/ModConfig.json;$(MSBuildProjectDirectory)/CompanionDamage/ConfigSchema.json"
+          DestinationFolder="$(PackageRoot)/$(AssemblyName).companiondamage" />
+    <Copy SourceFiles="@(MenuOpacityDll);$(MSBuildProjectDirectory)/MenuOpacity/ModConfig.json;$(MSBuildProjectDirectory)/MenuOpacity/ConfigSchema.json"
+          DestinationFolder="$(PackageRoot)/$(AssemblyName).menuopacity" />
+    <Copy SourceFiles="@(NoForcedSquadBattleDll);$(MSBuildProjectDirectory)/NoForcedSquadBattle/ModConfig.json;$(MSBuildProjectDirectory)/NoForcedSquadBattle/ConfigSchema.json"
+          DestinationFolder="$(PackageRoot)/$(AssemblyName).noforcedsquadbattle" />
+    <ZipDirectory SourceDirectory="$(PackageRoot)" DestinationFile="$(PackageFile)" Overwrite="true" />
+  </Target>
+</Project>

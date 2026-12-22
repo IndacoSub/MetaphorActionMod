@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>indacosub.metaphor.fieldcombat.noforcedsquadbattle</AssemblyName>
+    <RootNamespace>Metaphor.FieldCombat</RootNamespace>
+    <Version>0.1.18</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DefineConstants>$(DefineConstants);NO_FORCED_SQUAD_BATTLE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Reloaded.Mod.Interfaces" Version="2.4.0" ExcludeAssets="runtime" />
+    <InternalsVisibleTo Include="Metaphor.FieldCombat.Tests" />
+    <ProjectReference Include="../Api/Metaphor.FieldCombat.Api.csproj" Private="false" />
+    <Compile Include="../DamageAddOn.cs" />
+  </ItemGroup>
+</Project>

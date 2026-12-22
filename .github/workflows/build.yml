@@ -1,0 +1,82 @@
+name: Build Reloaded II mod
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Run .NET tests
+        run: dotnet test tests/Metaphor.FieldCombat.Tests.csproj -c Release -p:TreatWarningsAsErrors=true
+      - name: Run x64 hook tests
+        run: |
+          python -m pip install keystone-engine==0.9.2 unicorn==2.1.4
+          python tests/test_gauge.py
+      - name: Build the Reloaded II ZIP
+        run: dotnet msbuild mod/Metaphor.FieldCombat.csproj -restore -t:Package -p:Configuration=Release -p:TreatWarningsAsErrors=true
+      - name: Verify the ZIP layout
+        id: verify
+        run: |
+          $folders = @('mod', 'mod/PersonalDamage', 'mod/CompanionDamage', 'mod/NoForcedSquadBattle', 'mod/MenuOpacity')
+          $base = Get-Content -LiteralPath 'mod/ModConfig.json' -Raw | ConvertFrom-Json
+          $zip = Get-Item -LiteralPath "artifacts/Metaphor-Action-Mod-$($base.ModVersion).zip"
+          $expected = $folders | ForEach-Object {
+            $manifest = Get-Content -LiteralPath "$_/ModConfig.json" -Raw | ConvertFrom-Json
+            "$($manifest.ModId)/ModConfig.json"
+            "$($manifest.ModId)/$($manifest.ModDll)"
+            if (Test-Path -LiteralPath "$_/ConfigSchema.json") {
+              "$($manifest.ModId)/ConfigSchema.json"
+            }
+          }
+          $expected += "$($base.ModId)/IndacoSub.Metaphor.FieldCombat.Api.dll"
+          $archive = [System.IO.Compression.ZipFile]::OpenRead($zip.FullName)
+          try {
+            $entries = @($archive.Entries | ForEach-Object FullName)
+            if ($entries.Count -ne $expected.Count -or (Compare-Object $expected $entries -CaseSensitive)) {
+              throw "Unexpected ZIP entries. Expected $($expected -join ', '). Found $($entries -join ', ')."
+            }
+          } finally {
+            $archive.Dispose()
+          }
+          $digest = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "zip_path=artifacts/$($zip.Name)"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "zip_sha256=$digest"
+      - name: Upload the installable ZIP
+        id: upload
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ steps.verify.outputs.zip_path }}
+          archive: false
+          if-no-files-found: error
+      - name: Verify the uploaded ZIP and show the download link
+        if: steps.upload.outcome == 'success'
+        env:
+          MOD_ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          MOD_ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+          MOD_ZIP_SHA256: ${{ steps.verify.outputs.zip_sha256 }}
+        run: |
+          if (($env:MOD_ARTIFACT_DIGEST -replace '^sha256:', '') -ine $env:MOD_ZIP_SHA256) {
+            throw 'The uploaded artifact digest does not match the ZIP built in this job.'
+          }
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "[Download the Reloaded II ZIP]($env:MOD_ARTIFACT_URL)"
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "SHA-256 $env:MOD_ZIP_SHA256"
+      - name: Show package instructions when artifact upload fails
+        if: steps.upload.outcome == 'failure'
+        run: |
+          Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value 'The Windows build and ZIP checks passed. GitHub could not store the artifact. See the README for the packaged release and local build commands.'
